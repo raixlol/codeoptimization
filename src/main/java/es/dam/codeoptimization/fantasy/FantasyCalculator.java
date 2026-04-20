@@ -28,15 +28,14 @@ public class FantasyCalculator {
 
         // --- GOALKEEPER LOGIC ---
         if (position.equals("PORTERO")) {
-            if (minutes > 0 && minutes < 60) {
-                fantasyPoints = fantasyPoints + 3;
-            } else if (minutes >= 60) {
-                fantasyPoints = fantasyPoints + 5;
+            final int POINTS_PLAYER_FEW_MINUTES=3;
+            final int POINTS_PLAYED_FULL_GAME=5;
+            if (hasPlayedUntilSixtyMins(minutes)) {
+                fantasyPoints = fantasyPoints + POINTS_PLAYER_FEW_MINUTES;
+            } else if (hasPlayedMoreThanSixtyMins(minutes)) {
+                fantasyPoints = fantasyPoints + POINTS_PLAYED_FULL_GAME;
             }
-
-            for (int i = 0; i < goals; i++) {
-                fantasyPoints = fantasyPoints + 5;
-            }
+            fantasyPoints = addGoalScore(goals, fantasyPoints);
 
             fantasyPoints = fantasyPoints + (assists * 6);
 
@@ -62,9 +61,9 @@ public class FantasyCalculator {
 
         // --- DEFENDER LOGIC ---
         } else if (position.equals("DEFENSA")) {
-            if (minutes > 0 && minutes < 60) {
+            if (hasPlayedUntilSixtyMins(minutes)) {
                 fantasyPoints = fantasyPoints + 3;
-            } else if (minutes >= 60) {
+            } else if (hasPlayedMoreThanSixtyMins(minutes)) {
                 fantasyPoints = fantasyPoints + 5;
             }
 
@@ -93,9 +92,9 @@ public class FantasyCalculator {
 
         // --- MIDFIELDER LOGIC ---
         } else if (position.equals("MEDIO")) {
-            if (minutes > 0 && minutes < 60) {
+            if (hasPlayedUntilSixtyMins(minutes)) {
                 fantasyPoints = fantasyPoints + 3;
-            } else if (minutes >= 60) {
+            } else if (hasPlayedMoreThanSixtyMins(minutes)) {
                 fantasyPoints = fantasyPoints + 5;
             }
 
@@ -116,9 +115,9 @@ public class FantasyCalculator {
 
         // --- FORWARD LOGIC ---
         } else if (position.equals("DELANTERO")) {
-            if (minutes > 0 && minutes < 60) {
+            if (hasPlayedUntilSixtyMins(minutes)) {
                 fantasyPoints = fantasyPoints + 3;
-            } else if (minutes >= 60) {
+            } else if (hasPlayedMoreThanSixtyMins(minutes)) {
                 fantasyPoints = fantasyPoints + 5;
             }
 
@@ -139,5 +138,21 @@ public class FantasyCalculator {
         }
 
         return fantasyPoints;
+    }
+
+    private static int addGoalScore(int goals, int fantasyPoints) {
+        final int GOAL_SCORE=5;
+        for (int i = 0; i < goals; i++) {
+            fantasyPoints = fantasyPoints +GOAL_SCORE;
+        }
+        return fantasyPoints;
+    }
+
+    private static boolean hasPlayedMoreThanSixtyMins(int minutes) {
+        return minutes >= 60;
+    }
+
+    private static boolean hasPlayedUntilSixtyMins(int minutes) {
+        return minutes > 0 && minutes < 60;
     }
 }
