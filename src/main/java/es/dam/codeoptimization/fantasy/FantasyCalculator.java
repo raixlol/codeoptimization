@@ -13,7 +13,7 @@ public class FantasyCalculator {
 
     // Method to calculate the points
     public static int calcP(PlayerStats s) {
-        int fantasyPoints = 0; 
+        int result = 0; 
         int points = 0;
         
         int minutes = s.minutes;
@@ -31,112 +31,103 @@ public class FantasyCalculator {
             final int POINTS_PLAYER_FEW_MINUTES=3;
             final int POINTS_PLAYED_FULL_GAME=5;
             if (hasPlayedUntilSixtyMins(minutes)) {
-                fantasyPoints = fantasyPoints + POINTS_PLAYER_FEW_MINUTES;
+                result = result + POINTS_PLAYER_FEW_MINUTES;
             } else if (hasPlayedMoreThanSixtyMins(minutes)) {
-                fantasyPoints = fantasyPoints + POINTS_PLAYED_FULL_GAME;
+                result = result + POINTS_PLAYED_FULL_GAME;
             }
-            fantasyPoints = addGoalScore(goals, fantasyPoints);
+            result = addGoalScore(goals, result);
 
-            fantasyPoints = fantasyPoints + (assists * 6);
+            result = result + (assists * 6);
 
             // 1 point per save
-            fantasyPoints = fantasyPoints + saves; 
+            result = result + saves; 
             
             if (goalsAgainst == 0) {
-                fantasyPoints = fantasyPoints + 5; 
+                result = result + 5; 
             } else if (goalsAgainst == 1) {
-                fantasyPoints = fantasyPoints + 3;
+                result = result + 3;
             } else if (goalsAgainst == 2) {
-                fantasyPoints = fantasyPoints + 1;
+                result = result + 1;
             }
 
-            fantasyPoints = calculateYellowCard(yellowCard, fantasyPoints); 
-            fantasyPoints = calculateRedCard(redCard, fantasyPoints);
+            result = calculateYellowCard(yellowCard, result); 
+            result = calculateRedCard(redCard, result);
             
-            if (matchResult == 'G') {
-                fantasyPoints = fantasyPoints + 5;
-            } else if (matchResult == 'E') {
-                fantasyPoints = fantasyPoints + 2;
-            }
-
-        // --- DEFENDER LOGIC ---
+            result = calculteMatchResult(matchResult, result);
         } else if (position.equals("DEFENSA")) {
             if (hasPlayedUntilSixtyMins(minutes)) {
-                fantasyPoints = fantasyPoints + 3;
+                result = result + 3;
             } else if (hasPlayedMoreThanSixtyMins(minutes)) {
-                fantasyPoints = fantasyPoints + 5;
+                result = result + 5;
             }
 
             for (int i = 0; i < goals; i++) {
-                fantasyPoints = fantasyPoints + 5;
+                result = result + 5;
             }
 
-            fantasyPoints = fantasyPoints + (assists * 6);
+            result = result + (assists * 6);
 
             if (goalsAgainst == 0) {
-                fantasyPoints = fantasyPoints + 5; 
+                result = result + 5; 
             } else if (goalsAgainst == 1) {
-                fantasyPoints = fantasyPoints + 3;
+                result = result + 3;
             } else if (goalsAgainst == 2) {
-                fantasyPoints = fantasyPoints + 1;
+                result = result + 1;
             }
 
-            fantasyPoints = calculateYellowCard(yellowCard, fantasyPoints);
-            fantasyPoints = calculateRedCard(redCard, fantasyPoints);
+            result = calculateYellowCard(yellowCard, result);
+            result = calculateRedCard(redCard, result);
             
-            if (matchResult == 'G') {
-                fantasyPoints = fantasyPoints + 5;
-            } else if (matchResult == 'E') {
-                fantasyPoints = fantasyPoints + 2;
-            }
-
-        // --- MIDFIELDER LOGIC ---
+            result = calculteMatchResult(matchResult, result);
+            // --- MIDFIELDER LOGIC ---
         } else if (position.equals("MEDIO")) {
             if (hasPlayedUntilSixtyMins(minutes)) {
-                fantasyPoints = fantasyPoints + 3;
+                result = result + 3;
             } else if (hasPlayedMoreThanSixtyMins(minutes)) {
-                fantasyPoints = fantasyPoints + 5;
+                result = result + 5;
             }
 
             for (int i = 0; i < goals; i++) {
-                fantasyPoints = fantasyPoints + 5;
+                result = result + 5;
             }
 
-            fantasyPoints = fantasyPoints + (assists * 6);
+            result = result + (assists * 6);
 
-            fantasyPoints = calculateYellowCard(yellowCard, fantasyPoints);
-            fantasyPoints = calculateRedCard(redCard, fantasyPoints);
+            result = calculateYellowCard(yellowCard, result);
+            result = calculateRedCard(redCard, result);
             
-            if (matchResult == 'G') {
-                fantasyPoints = fantasyPoints + 5;
-            } else if (matchResult == 'E') {
-                fantasyPoints = fantasyPoints + 2;
-            }
-
-        // --- FORWARD LOGIC ---
+            result = calculteMatchResult(matchResult, result);
+            // --- FORWARD LOGIC ---
         } else if (position.equals("DELANTERO")) {
             if (hasPlayedUntilSixtyMins(minutes)) {
-                fantasyPoints = fantasyPoints + 3;
+                result = result + 3;
             } else if (hasPlayedMoreThanSixtyMins(minutes)) {
-                fantasyPoints = fantasyPoints + 5;
+                result = result + 5;
             }
 
             for (int i = 0; i < goals; i++) {
-                fantasyPoints = fantasyPoints + 6;
+                result = result + 6;
             }
 
-            fantasyPoints = fantasyPoints + (assists * 5);
+            result = result + (assists * 5);
 
-            fantasyPoints = calculateYellowCard(yellowCard, fantasyPoints);
-            fantasyPoints = calculateRedCard(redCard, fantasyPoints);
+            result = calculateYellowCard(yellowCard, result);
+            result = calculateRedCard(redCard, result);
             
-            if (matchResult == 'G') {
-                fantasyPoints = fantasyPoints + 5;
-            } else if (matchResult == 'E') {
-                fantasyPoints = fantasyPoints + 2;
-            }
+            result = calculteMatchResult(matchResult, result);
         }
 
+        return result;
+    }
+
+    private static int calculteMatchResult(char matchResult, int fantasyPoints) {
+        if (matchResult == 'G') {
+            fantasyPoints = fantasyPoints + 5;
+        } else if (matchResult == 'E') {
+            fantasyPoints = fantasyPoints + 2;
+        }
+        
+        // --- DEFENDER LOGIC ---
         return fantasyPoints;
     }
 
