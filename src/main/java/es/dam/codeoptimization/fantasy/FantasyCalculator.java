@@ -50,8 +50,8 @@ public class FantasyCalculator {
                 fantasyPoints = fantasyPoints + 1;
             }
 
-            if (yellowCard == true) fantasyPoints = fantasyPoints - 3; 
-            if (redCard == true) fantasyPoints = fantasyPoints - 5;
+            fantasyPoints = calculateYellowCard(yellowCard, fantasyPoints); 
+            fantasyPoints = calculateRedCard(redCard, fantasyPoints);
             
             if (matchResult == 'G') {
                 fantasyPoints = fantasyPoints + 5;
@@ -81,8 +81,8 @@ public class FantasyCalculator {
                 fantasyPoints = fantasyPoints + 1;
             }
 
-            if (yellowCard == true) fantasyPoints = fantasyPoints - 3;
-            if (redCard == true) fantasyPoints = fantasyPoints - 5;
+            fantasyPoints = calculateYellowCard(yellowCard, fantasyPoints);
+            fantasyPoints = calculateRedCard(redCard, fantasyPoints);
             
             if (matchResult == 'G') {
                 fantasyPoints = fantasyPoints + 5;
@@ -104,8 +104,8 @@ public class FantasyCalculator {
 
             fantasyPoints = fantasyPoints + (assists * 6);
 
-            if (yellowCard == true) fantasyPoints = fantasyPoints - 3;
-            if (redCard == true) fantasyPoints = fantasyPoints - 5;
+            fantasyPoints = calculateYellowCard(yellowCard, fantasyPoints);
+            fantasyPoints = calculateRedCard(redCard, fantasyPoints);
             
             if (matchResult == 'G') {
                 fantasyPoints = fantasyPoints + 5;
@@ -127,8 +127,8 @@ public class FantasyCalculator {
 
             fantasyPoints = fantasyPoints + (assists * 5);
 
-            if (yellowCard == true) fantasyPoints = fantasyPoints - 3;
-            if (redCard == true) fantasyPoints = fantasyPoints - 5;
+            fantasyPoints = calculateYellowCard(yellowCard, fantasyPoints);
+            fantasyPoints = calculateRedCard(redCard, fantasyPoints);
             
             if (matchResult == 'G') {
                 fantasyPoints = fantasyPoints + 5;
@@ -137,6 +137,16 @@ public class FantasyCalculator {
             }
         }
 
+        return fantasyPoints;
+    }
+
+    private static int calculateRedCard(boolean redCard, int fantasyPoints) {
+        if (redCard == true) fantasyPoints = fantasyPoints - 5;
+        return fantasyPoints;
+    }
+
+    private static int calculateYellowCard(boolean yellowCard, int fantasyPoints) {
+        if (yellowCard == true) fantasyPoints = fantasyPoints - 3;
         return fantasyPoints;
     }
 
